@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Lighting Widget</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      transition: background 0.5s ease;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: black;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="moodBtn">Change Mood</button>
+
+  <script>
+    // ✅ Module pattern (data protected inside function)
+    const moodChanger = (function () {
+
+      let index = 0; // private variable
+
+      const colors = ["lightblue", "lightgreen", "lightcoral"]; // private array
+
+      return function () {
+        document.body.style.backgroundColor = colors[index];
+
+        index++;
+
+        if (index >= colors.length) {
+          index = 0; // loop back
+        }
+      };
+
+    })();
+
+    // Event
+    document.getElementById("moodBtn").addEventListener("click", moodChanger);
+  </script>
+
+</body>
+</html>
